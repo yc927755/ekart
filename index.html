@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>E-Kart</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f1f3f6; /* Flipkart जैसा बैकग्राउंड */
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #2874f0; /* Flipkart Blue */
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .search-bar {
+      text-align: center;
+      margin: 20px;
+    }
+    input[type="text"] {
+      width: 60%;
+      padding: 10px;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 20px;
+      background-color: #ff9f00;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .products {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .product {
+      background: white;
+      border: 1px solid #ddd;
+      margin: 10px;
+      padding: 10px;
+      width: 200px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .product img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+    .product:hover {
+      transform: scale(1.05);
+    }
+    .prank {
+      display: none;
+      text-align: center;
+      font-size: 60px;
+      font-weight: bold;
+      color: red;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+  <header>E-Kart</header>
+  
+  <div class="search-bar">
+    <input type="text" id="search" placeholder="Search for products...">
+    <button onclick="showProducts()">Search</button>
+  </div>
+  
+  <div class="products" id="products"></div>
+  
+  <div class="prank" id="prank">PRANK!!! 😂</div>
+  
+  <script>
+    const sampleProducts = [
+      {name:"Saree", img:"https://images.unsplash.com/photo-1583394838336-acd977736f90"},
+      {name:"Lehenga", img:"https://images.unsplash.com/photo-1602810318383-8e4f3c6f9f2a"},
+      {name:"T-Shirt", img:"https://images.unsplash.com/photo-1520975918318-3c0c0c1c1c1c"},
+      {name:"Boys Jeans", img:"https://images.unsplash.com/photo-1583002033441-1c1c1c1c1c1c"},
+      {name:"Girls Jeans", img:"https://images.unsplash.com/photo-1602810318383-8e4f3c6f9f2a"},
+      {name:"Books", img:"https://images.unsplash.com/photo-1512820790803-83ca734da794"},
+      {name:"Shoes", img:"https://images.unsplash.com/photo-1519744792095-2f2205e87b6f"},
+      {name:"Watch", img:"https://images.unsplash.com/photo-1516117172878-fd2c41f4a759"},
+      {name:"Laptop", img:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8"},
+      {name:"Headphones", img:"https://images.unsplash.com/photo-1519671482749-fd09be7ccebf"}
+    ];
+    
+    // Home page par sab products dikhana
+    window.onload = () => {
+      displayProducts(sampleProducts);
+    }
+    
+    function displayProducts(list) {
+      const container = document.getElementById("products");
+      container.innerHTML = "";
+      document.getElementById("prank").style.display = "none";
+      
+      list.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "product";
+        div.innerHTML = `<img src="${item.img}" alt="${item.name}"><h3>${item.name}</h3>`;
+        div.onclick = () => showPrank();
+        container.appendChild(div);
+      });
+    }
+    
+    // Search function
+    function showProducts() {
+      const query = document.getElementById("search").value;
+      const filtered = sampleProducts.filter(item => 
+        item.name.toLowerCase().includes(query.toLowerCase())
+      );
+      displayProducts(filtered);
+    }
+    
+    // Prank message
+    function showPrank() {
+      document.getElementById("products").innerHTML = "";
+      document.getElementById("prank").style.display = "block";
+    }
+  </script>
+</body>
+</html>
